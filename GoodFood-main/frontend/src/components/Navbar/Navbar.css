@@ -7,9 +7,10 @@
 
 .navbar .logo {
     width: 135px;
-    border-radius:75%;
+    border-radius: 75%;
 }
 
+/* MENU */
 .navbar-menu {
     display: flex;
     list-style: none;
@@ -23,17 +24,41 @@
     border-bottom: 2px solid #49557E;
 }
 
+/* RIGHT SECTION */
 .navbar-right {
     display: flex;
     align-items: center;
     gap: 40px;
 }
 
-.navbar-search-icon{
-position: relative;
+/* ✅ SEARCH BOX (NEW) */
+.navbar-search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    background-color: white;
 }
 
-.navbar-search-icon .dot{
+.navbar-search-box img {
+    width: 18px;
+}
+
+.navbar-search-box input {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    width: 140px;
+}
+
+/* CART ICON */
+.navbar-search-icon {
+    position: relative;
+}
+
+.navbar-search-icon .dot {
     position: absolute;
     min-width: 10px;
     min-height: 10px;
@@ -43,6 +68,7 @@ position: relative;
     right: -8px;
 }
 
+/* BUTTON */
 .navbar-right button {
     background: transparent;
     font-size: 16px;
@@ -58,29 +84,34 @@ position: relative;
     background: #fff4f2;
 }
 
-.navbar-profile{
+/* PROFILE DROPDOWN */
+.navbar-profile {
     position: relative;
-
 }
-.navbar-profile-dropdown{
+
+.navbar-profile-dropdown {
     position: absolute;
     display: none;
     right: 0;
     z-index: 1;
 }
-.navbar-profile-dropdown li{
+
+.navbar-profile-dropdown li {
     display: flex;
     align-items: center;
     gap: 10px;
     cursor: pointer;
 }
-.navbar-profile-dropdown img{
+
+.navbar-profile-dropdown img {
     width: 20px;
 }
-.navbar-profile-dropdown li:hover{
+
+.navbar-profile-dropdown li:hover {
     color: #FF4C24;
 }
-.navbar-profile:hover .navbar-profile-dropdown{
+
+.navbar-profile:hover .navbar-profile-dropdown {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -91,11 +122,14 @@ position: relative;
     outline: 2px solid white;
     list-style: none;
 }
-.navbar-profile hr{
+
+.navbar-profile hr {
     background-color: gray;
     height: 1px;
     border: none;
 }
+
+/* RESPONSIVE */
 @media (max-width:1050px) {
     .navbar .logo {
         width: 140px;
@@ -116,6 +150,10 @@ position: relative;
 
     .navbar-right button {
         padding: 8px 25px;
+    }
+
+    .navbar-search-box input {
+        width: 120px;
     }
 }
 
@@ -141,10 +179,18 @@ position: relative;
         font-size: 15px;
         padding: 7px 20px;
     }
+
+    .navbar-search-box input {
+        width: 100px;
+    }
 }
 
 @media (max-width:750px) {
     .navbar-menu {
         display: none;
+    }
+
+    .navbar-search-box {
+        display: none; /* hide search on very small screens */
     }
 }

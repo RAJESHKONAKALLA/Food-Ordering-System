@@ -24,7 +24,7 @@ const Footer = () => {
         <div className="footer-content-right">
             <h2>GET IN TOUCH</h2>
             <ul>
-                <li>+91 9866916189</li>
+                <li>+91 7396383388</li>
                 <li>contact@Goodfood.com</li>
             </ul>
         </div>

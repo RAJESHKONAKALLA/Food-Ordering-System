@@ -2,16 +2,19 @@ import React, { useContext } from 'react';
 import './Cart.css';
 import { StoreContext } from '../../Context/StoreContext';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 const Cart = () => {
   const {
     cartItems,
+    setCartItems,
     food_list,
     removeFromCart,
     getTotalCartAmount,
     url,
     currency,
-    deliveryCharge
+    deliveryCharge,
+    token
   } = useContext(StoreContext);
 
   const navigate = useNavigate();
@@ -41,7 +44,27 @@ const Cart = () => {
                   <img src={`${url}/images/${item.image}`} alt={item.name} />
                   <p>{item.name}</p>
                   <p>{currency}{item.price}</p>
-                  <div>{cartItems[item._id]}</div>
+                  {/* Editable Quantity */}
+                  <div>
+                    <input
+                      type="number"
+                      min={1}
+                      className="cart-quantity-input"
+                      value={cartItems[item._id]}
+                      onChange={async (e) => {
+                        const value = parseInt(e.target.value);
+                        if (!isNaN(value) && value > 0) {
+                          setCartItems((prev) => ({ ...prev, [item._id]: value }));
+                          if (token) {
+                            await axios.post(`${url}/api/cart/update`, 
+                              { itemId: item._id, quantity: value }, 
+                              { headers: { token } }
+                            );
+                          }
+                        }
+                      }}
+                    />
+                  </div>
                   <p>{currency}{item.price * cartItems[item._id]}</p>
                   <p
                     className='cart-items-remove-icon'
